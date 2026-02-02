@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1769908539088,
+      "tag": "0000_yummy_sheva_callister",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1769909583671,
+      "tag": "0001_past_captain_midlands",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1769909597568,
+      "tag": "0002_worthless_vindicator",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1769910707384,
+      "tag": "0003_milky_ironclad",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1769910720656,
+      "tag": "0004_dizzy_ultron",
+      "breakpoints": true
+    }
+  ]
+}
