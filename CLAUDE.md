@@ -18,14 +18,14 @@
 
 **Load BUN.md first for overview, then load topic-specific guides as needed:**
 
-@BUN.md
+@guide/BUN.md
 
 **Topic Guides (load based on current task):**
 
-- @BUN_PROJECT_INIT.md - When creating new projects
-- @BUN_BASIC_SERVER.md - For simple web servers (native Bun)
-- @BUN_ELYSIA_SERVER.md - For full-stack apps (ElysiaJS + React)
-- @BUN_ENV_CONFIG.md - For environment configuration
-- @BUN_TYPE_SAFETY.md - For TypeScript guidelines
-- @BUN_ERROR_HANDLING.md - For error handling patterns
-- @BUN_DATABASE.md - For database integration
+- @guide/BUN_PROJECT_INIT.md - When creating new projects
+- @guide/BUN_BASIC_SERVER.md - For simple web servers (native Bun)
+- @guide/BUN_ELYSIA_SERVER.md - For full-stack apps (ElysiaJS + React)
+- @guide/BUN_ENV_CONFIG.md - For environment configuration
+- @guide/BUN_TYPE_SAFETY.md - For TypeScript guidelines
+- @guide/BUN_ERROR_HANDLING.md - For error handling patterns
+- @guide/BUN_DATABASE.md - For database integration

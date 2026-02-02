@@ -33,6 +33,28 @@ class EnvConfig {
   }
 
   /**
+   * Server port from environment or default 3000
+   */
+  get SERVER_PORT(): number {
+    const port = Bun.env.SERVER_PORT;
+    return port ? parseInt(port, 10) : 3000;
+  }
+
+  /**
+   * Check if running in development mode
+   */
+  get isDevelopment(): boolean {
+    return this.NODE_ENV === "development";
+  }
+
+  /**
+   * Check if running in production mode
+   */
+  get isProduction(): boolean {
+    return this.NODE_ENV === "production";
+  }
+
+  /**
    * Example of a required environment variable
    * Throws error if not set
    */

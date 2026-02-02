@@ -31,23 +31,23 @@
 
 **For production deployment, build fullstack apps into a single executable.**
 
-**See @BUN_BUILD_FULLSTACK.md for complete build guide.**
+**See BUN_BUILD_FULLSTACK.md for complete build guide.**
 
 ## Topic Guides
 
 **Load relevant guides based on task:**
 
-- **@BUN_PROJECT_INIT.md** - Creating new projects, initialization steps
-- **@BUN_BASIC_SERVER.md** - Native Bun serve() routing for simple servers
-- **@BUN_ELYSIA_SERVER.md** - ElysiaJS with React, Eden Treaty, Tailwind
-- **@BUN_BUILD_FULLSTACK.md** - Build fullstack apps into single executable
-- **@BUN_ENV_CONFIG.md** - Type-safe environment configuration
-- **@BUN_TYPE_SAFETY.md** - TypeScript guidelines and type checking
-- **@BUN_ERROR_HANDLING.md** - Go-style error handling patterns
-- **@BUN_DATABASE.md** - Database access with Drizzle ORM and Repository pattern
-- **@BUN_EVENT_EMITTER.md** - Type-safe event emitters with TypeBox validation
-- **@BUN_QUEUE.md** - Queue engine for sequential payload processing
-- **@BUN_CHAINABLE.md** - Chainable engine for dependency-based execution
+- **BUN_PROJECT_INIT.md** - Creating new projects, initialization steps
+- **BUN_BASIC_SERVER.md** - Native Bun serve() routing for simple servers
+- **BUN_ELYSIA_SERVER.md** - ElysiaJS with React, Eden Treaty, Tailwind
+- **BUN_BUILD_FULLSTACK.md** - Build fullstack apps into single executable
+- **BUN_ENV_CONFIG.md** - Type-safe environment configuration
+- **BUN_TYPE_SAFETY.md** - TypeScript guidelines and type checking
+- **BUN_ERROR_HANDLING.md** - Go-style error handling patterns
+- **BUN_DATABASE.md** - Database access with Drizzle ORM and Repository pattern
+- **BUN_EVENT_EMITTER.md** - Type-safe event emitters with TypeBox validation
+- **BUN_QUEUE.md** - Queue engine for sequential payload processing
+- **BUN_CHAINABLE.md** - Chainable engine for dependency-based execution
 
 ## Quick Reference
 

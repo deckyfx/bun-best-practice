@@ -16,32 +16,105 @@
 
 **Must declare custom Error classes extending `Error` type if needed.**
 
+**Use factory pattern for clean API and type safety:**
+
 ```typescript
-// ✅ Good - Custom error classes
+// ✅ Good - Custom error classes with factory pattern
 class ValidationError extends Error {
+  field?: string;
+
   constructor(message?: string) {
     super(message);
     this.name = "ValidationError";
   }
+
+  /**
+   * Create and throw validation error
+   */
+  static throw(message: string, field?: string): never {
+    const error = new ValidationError(message);
+    if (field) error.field = field;
+    throw error;
+  }
+
+  /**
+   * Create validation error without throwing
+   */
+  static create(message: string, field?: string): ValidationError {
+    const error = new ValidationError(message);
+    if (field) error.field = field;
+    return error;
+  }
 }
 
 class NetworkError extends Error {
-  constructor(message?: string, public statusCode: number) {
+  statusCode?: number;
+
+  constructor(message?: string) {
     super(message);
     this.name = "NetworkError";
+  }
+
+  static throw(message: string, statusCode: number): never {
+    const error = new NetworkError(message);
+    error.statusCode = statusCode;
+    throw error;
+  }
+
+  static create(message: string, statusCode: number): NetworkError {
+    const error = new NetworkError(message);
+    error.statusCode = statusCode;
+    return error;
   }
 }
 
 class DatabaseError extends Error {
-  constructor(message?: string, public query?: string) {
+  query?: string;
+
+  constructor(message?: string) {
     super(message);
     this.name = "DatabaseError";
+  }
+
+  static throw(message: string, query?: string): never {
+    const error = new DatabaseError(message);
+    if (query) error.query = query;
+    throw error;
+  }
+
+  static create(message: string, query?: string): DatabaseError {
+    const error = new DatabaseError(message);
+    if (query) error.query = query;
+    return error;
   }
 }
 
 // ❌ Bad - Non-Error types
 throw "Something went wrong"; // Don't do this
 throw { error: "Failed" };    // Don't do this
+```
+
+**Why factory pattern?**
+
+✅ **Clean API** - `ValidationError.throw("message", "field")` is cleaner than `throw new ValidationError(...)`
+✅ **Type safety** - Constructor only takes optional message, satisfying type constraints
+✅ **Flexibility** - `.throw()` for immediate errors, `.create()` for deferred errors
+✅ **Additional properties** - Set properties via factory without constructor complexity
+
+**Usage examples:**
+
+```typescript
+// Throw immediately
+ValidationError.throw("User ID is required", "userId");
+
+// Create without throwing (for return values)
+return ValidationError.create("Invalid email format", "email");
+
+// Network error with status code
+NetworkError.throw("Service unavailable", 503);
+
+// Database error with query
+DatabaseError.throw("Query failed", "SELECT * FROM users");
 ```
 
 ### Fail-Fast for Programming Bugs
@@ -452,11 +525,11 @@ async function getUser(id: string): Promise<User | null> {
   }
 }
 
-// ✅ Good - Let errors bubble up
+// ✅ Good - Let errors bubble up with factory pattern
 async function getUser(id: string): Promise<User> {
   const user = await db.findById(id);
   if (!user) {
-    throw new NotFoundError("User");
+    NotFoundError.throw("User");  // Clean factory API
   }
   return user;
 }
@@ -470,26 +543,41 @@ const [error, user] = await catchErrorTyped(
 
 ### Provide Context in Errors
 
+**Use factory pattern for clean error creation with context:**
+
 ```typescript
 class ValidationError extends Error {
-  constructor(
-    message: string,
-    public field?: string,
-    public value?: unknown
-  ) {
+  field?: string;
+  value?: unknown;
+
+  constructor(message?: string) {
     super(message);
     this.name = "ValidationError";
   }
+
+  static throw(message: string, field?: string, value?: unknown): never {
+    const error = new ValidationError(message);
+    if (field) error.field = field;
+    if (value !== undefined) error.value = value;
+    throw error;
+  }
+
+  static create(message: string, field?: string, value?: unknown): ValidationError {
+    const error = new ValidationError(message);
+    if (field) error.field = field;
+    if (value !== undefined) error.value = value;
+    return error;
+  }
 }
 
-// Usage
+// Usage - Clean and type-safe
 if (age < 0) {
-  throw new ValidationError(
-    "Age must be positive",
-    "age",
-    age
-  );
+  ValidationError.throw("Age must be positive", "age", age);
 }
+
+// Or create without throwing
+const error = ValidationError.create("Invalid email", "email", userInput);
+return error;
 ```
 
 ### Log Errors Appropriately
