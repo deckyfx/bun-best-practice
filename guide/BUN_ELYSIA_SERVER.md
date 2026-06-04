@@ -192,12 +192,43 @@ bun add @elysiajs/eden
 
 ### Setup Client (src/lib/api.ts)
 
+**IMPORTANT: Use `window.location.origin` to avoid CORS issues**
+
 ```typescript
 import { treaty } from "@elysiajs/eden";
 import type { App } from "../server";
 
-// Create type-safe API client
+/**
+ * Type-safe API client using Eden Treaty
+ *
+ * **CLIENT-SIDE ONLY**: Uses window.location.origin to match the current domain/port.
+ * This ensures API calls are made to the same server serving the page,
+ * preventing CORS issues when accessing via different IPs/domains.
+ *
+ * Provides full type safety for all API calls with autocomplete support.
+ * NEVER use fetch() directly - always use this api client for type safety.
+ */
+export const api = treaty<App>(
+  typeof window !== "undefined"
+    ? window.location.origin // Includes protocol, hostname, and port
+    : "http://localhost:3000" // Fallback for SSR (not used in this setup)
+);
+```
+
+**Why `window.location.origin`?**
+
+✅ **No CORS issues** - Always uses same origin as the page
+✅ **Works with any port** - No hardcoded port numbers
+✅ **Proxy-friendly** - Works behind reverse proxies (Nginx, etc.)
+✅ **Protocol-aware** - Handles both HTTP and HTTPS correctly
+
+**Bad Practice:**
+```typescript
+// ❌ DON'T - Hardcoded URL causes CORS issues
 export const api = treaty<App>("localhost:3000");
+
+// ❌ DON'T - Missing protocol
+export const api = treaty<App>(`${window.location.hostname}:${window.location.port}`);
 ```
 
 ### Use in React Components
